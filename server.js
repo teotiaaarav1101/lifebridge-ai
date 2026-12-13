@@ -74,14 +74,15 @@ app.post('/api/analyze', async (req, res) => {
       raw = j.choices[0].message.content;
     }
     let out;
-    try { out = parseJSON(raw); } catch (e) { return res.status(502).json({ error: 'The model returned an unreadable result. Try again.' }); }
+    try { out = parseJSON(raw); } catch (e) { return res.status(500).json({ error: 'The model returned an unreadable result. Try again.' }); }
     out.contacts = (Array.isArray(out.contacts) ? out.contacts : []).map((c) => {
       const d = directory.find((x) => x.id === (c && c.id));
       return d ? { ...d, reason: String(c.reason || '') } : null;
     }).filter(Boolean);
     res.json(out);
   } catch (e) {
-    res.status(502).json({ error: e.message });
+    const status = /rate limit/i.test(e.message) ? 429 : 500;
+    res.status(status).json({ error: e.message });
   }
 });
 

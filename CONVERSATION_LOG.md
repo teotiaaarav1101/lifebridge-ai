@@ -56,3 +56,24 @@ Push the local `main` branch (< 10 MB, excluding `node_modules`, `.env`, and `di
 
 ### Solution
 Added the `origin` remote (`https://github.com/teotiaaarav1101/lifebridge-ai.git`) and pushed the `main` branch with `git push -u origin main`.
+
+## 2026-12-13 — Deploy to VPS (`lifebridge.aptixity.com`)
+
+### Problem
+Deploy LIFEBridge AI on the Ubuntu 24.04 VPS (`94.136.187.181`) at `lifebridge.aptixity.com`.
+
+### Solution
+- Cloned `https://github.com/teotiaaarav1101/lifebridge-ai.git` to `/var/www/lifebridge-ai`, installed production dependencies (`npm install --omit=dev`), and configured `.env` with `PORT=3005` (since port `3000` was already in use on the server).
+- Started the Express server with PM2 (`pm2 start server.js --name lifebridge-ai` + `pm2 save`).
+- Issued a Let's Encrypt SSL certificate for `lifebridge.aptixity.com` via `certbot certonly --webroot -w /var/www/html`.
+- Added `lifebridge.aptixity.com nginx_backend;` to the SNI map in `/etc/nginx/nginx.conf` and created `/etc/nginx/sites-available/lifebridge` (listening on `80` and `8444 ssl`, proxying to `127.0.0.1:3005` with `client_max_body_size 30m`), then reloaded Nginx.
+- Verified `https://lifebridge.aptixity.com/`, `https://lifebridge.aptixity.com/app.html`, `https://lifebridge.aptixity.com/api/directory` (`200`), and `POST https://lifebridge.aptixity.com/api/analyze` (`400` JSON validation response).
+
+## 2026-12-13 — Fix Cloudflare 502 stripping JSON error responses
+
+### Problem
+When the upstream AI provider (Groq) returned an error (such as a daily token rate limit), `server.js` responded with HTTP `502`. Cloudflare intercepted the `502` status from the origin and replaced the JSON error body with `error code: 502`, causing the frontend to display `Server returned 502 with an invalid/empty response. Make sure the backend server (npm start) is running.`
+
+### Solution
+- Updated `server.js` to return `429` for rate-limit errors and `500` for other upstream/parse errors instead of `502`, so Cloudflare passes the JSON `{ "error": "..." }` payload through to the client.
+- Pushed the update to GitHub, pulled on the VPS, restarted `lifebridge-ai` in PM2, and verified the live endpoint.
