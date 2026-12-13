@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Report an emergency | LIFEBridge AI</title>
+<meta name="description" content="Write or speak in Hindi or English, add photos, and get a triaged report with safe next steps and verified contacts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23101C2C'/%3E%3Cpath d='M6 22c0-7 4-11 10-11s10 4 10 11M3 22h26' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--px:clamp(20px,5vw,96px);--ink:#101C2C;--char:#171D25;--bg:#F7F8FA;--line:#E1E5EA;--mut:#5B6673;--blue:#607D9B;--red:#E45B50;--eo:cubic-bezier(.23,1,.32,1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16.5px/1.6 Inter,'Noto Sans Devanagari',system-ui,sans-serif}
+body.lock{overflow:hidden}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:600;letter-spacing:-.045em;line-height:1.02;font-optical-sizing:auto}h3{font-weight:600;letter-spacing:-.02em;font-size:17px}
+p{max-width:64ch;color:var(--mut)}a{color:inherit}
+:focus-visible{outline:3px solid #2F80ED;outline-offset:2px}
+header{position:sticky;top:0;z-index:20;height:72px;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+.hin{margin:auto;height:100%;padding:0 var(--px);display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:18px;letter-spacing:-.02em;text-decoration:none}
+.mark{width:30px;height:30px;border-radius:6px;background:var(--ink);display:grid;place-items:center}
+.right{display:flex;align-items:center;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:44px;padding:0 22px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:500 15px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s var(--eo),background-color .2s}
+.btn.o{background:transparent;color:var(--ink)}
+.btn:active{transform:scale(.97)}@media(hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}}
+#mb{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;position:relative}
+#mb i{position:absolute;left:13px;width:16px;height:2px;background:var(--ink);transition:transform .25s var(--eo),top .25s var(--eo)}
+#mb i:nth-child(1){top:16px}#mb i:nth-child(2){top:25px}
+#mb[aria-expanded=true] i:nth-child(1){top:20px;transform:rotate(45deg)}#mb[aria-expanded=true] i:nth-child(2){top:20px;transform:rotate(-45deg)}
+#sc{position:fixed;inset:0;background:rgba(16,28,44,.45);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;z-index:30}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(360px,88vw);background:#fff;z-index:31;padding:20px 28px 28px;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s cubic-bezier(.32,.72,0,1),visibility .3s}
+.open #sc{opacity:1;visibility:visible}.open #dr{transform:none;visibility:visible}
+#dr .x{align-self:flex-end;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer}
+#dr nav{display:flex;flex-direction:column;margin:24px 0}#dr nav a{padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:20px;font-weight:500;letter-spacing:-.02em}
+#dr small{margin-top:auto;color:var(--mut);font-size:14px;line-height:1.5;padding-top:20px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.arc{stroke-dashoffset:0}.dot{left:94%}.bridge line{opacity:1}.reveal{opacity:1;transform:none}}
+.col{background:var(--bg);min-height:calc(100svh - 72px)}
+.warn{padding:10px var(--px);background:#fff;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut);text-align:center}.warn b{color:var(--red);font-weight:600}
+.app{display:grid;grid-template-columns:minmax(380px,31vw) minmax(0,1fr)}
+.left{background:#fff;border-right:1px solid var(--line);padding:40px clamp(24px,3vw,56px);position:sticky;top:72px;align-self:start;max-height:calc(100svh - 72px);overflow:auto}
+.left h1{font-size:clamp(34px,3.6vw,48px)}.left>p{margin:14px 0 22px;font-size:16px}
+.cat{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.cat button{font:500 14px Inter,sans-serif;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s,transform .15s}.cat button:active{transform:scale(.97)}.cat button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.panel{border:1px solid var(--line);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:14px;background:var(--bg)}
+label.l{font-weight:500;font-size:15px}textarea,select{width:100%;font:inherit;font-size:16px;border:1px solid #C9D0D8;border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink)}textarea{min-height:150px;resize:vertical}.dz.on textarea{border-color:var(--ink);border-style:dashed}
+.row{display:flex;gap:8px;flex-wrap:wrap}.btn.s{height:40px;padding:0 16px;font-size:14px}.btn[disabled]{opacity:.55;cursor:default;transform:none}
+.btn.rec{border-color:var(--red);color:var(--red);background:#fff}.btn.rec:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:8px;animation:pl 1s infinite}@keyframes pl{50%{opacity:.25}}
+.th{display:flex;gap:10px;flex-wrap:wrap}.th div{position:relative}.th img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.th button{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;line-height:1}
+.err{border:1px solid var(--red);border-radius:12px;padding:10px 12px;color:#9B2C22;font-size:14.5px;background:#fff}
+.hint{font-size:13px;color:var(--mut)}.ex{margin-top:16px;font-size:14.5px;color:var(--mut)}.ex button{background:none;border:0;padding:4px 0;margin-right:14px;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit}
+.res{padding:clamp(20px,3vw,56px);min-width:0}
+.bt{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(20px,2vw,32px);min-width:0}.c12{grid-column:span 12}.c7{grid-column:span 7}.c5{grid-column:span 5}.c6{grid-column:span 6}
+.c h2{font-size:clamp(28px,2.8vw,40px);font-weight:500;letter-spacing:-.035em;margin:16px 0 10px}.c h3{font-size:19px;letter-spacing:-.02em;margin:0}.c p{max-width:70ch}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.pt{font-size:13.5px;font-weight:500;padding:6px 12px;border-radius:6px;background:#ECEEF1}
+.mt{display:flex;gap:16px;align-items:center;margin:18px 0 0;flex-wrap:wrap}.mi{display:flex;gap:4px;width:200px}.mi i{flex:1;height:8px;border-radius:4px;background:#E7EAEE}.mt span{font-size:15px;color:var(--ink);flex:1;min-width:220px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);margin:24px 0 0;border-top:1px solid var(--line)}.st div{padding:16px 16px 0 0}.st dt{font-size:13.5px;color:var(--mut)}.st dd{margin:2px 0 0;font-weight:500;text-transform:capitalize}
+.bar{height:6px;border-radius:3px;background:#E7EAEE;margin:14px 0 6px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .35s var(--eo)}.sm{font-size:14px;color:var(--mut)}
+ul{margin:0;padding:0;list-style:none}.stp li{border-top:1px solid var(--line)}.stp label{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:14px 0;cursor:pointer;line-height:1.4}.stp em{display:block;font-style:normal;font-size:14px;color:var(--mut);margin-top:2px}
+.stp input{position:absolute;opacity:0}.bx{width:26px;height:26px;border-radius:50%;border:1.5px solid #AAB4C0;transition:background-color .2s,border-color .2s}.stp input:checked+.bx{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23fff' stroke-width='1.8'%3E%3Cpath d='M4 8.4l2.6 2.6L12 5.4'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--ink)}.stp input:checked~span:last-child{color:var(--mut);text-decoration:line-through}.stp input:focus-visible+.bx{outline:3px solid #2F80ED;outline-offset:2px}
+.li li{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:9px 0;font-size:16px;line-height:1.4}.li li:before{content:"";width:28px;height:28px;border-radius:50%;background:#F1F2F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23101C2C' stroke-width='1.3'%3E%3Ccircle cx='8' cy='8' r='6.2'/%3E%3Cpath d='M5.4 8.2l1.8 1.8 3.4-3.6'/%3E%3C/svg%3E") center/14px no-repeat}.li.x li:before{background:#FBE4E1;box-shadow:inset 0 0 0 7px #FBE4E1,inset 0 0 0 14px var(--red)}
+.ct{display:grid;grid-template-columns:auto 1fr;gap:2px 16px;padding:14px 0;border-top:1px solid var(--line);align-items:center}.ct:first-of-type{border:0}.ct a.n,.ct .n{font-size:30px;font-weight:600;letter-spacing:-.04em;text-decoration:none;grid-row:span 3;line-height:1}.ct .rd{color:var(--red)}.ct b{font-weight:600}
+pre{white-space:pre-wrap;word-break:break-word;font:inherit;font-size:15.5px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.sk i{display:block;height:16px;border-radius:8px;margin:12px 0;background:linear-gradient(90deg,#EEF0F3,#F7F8FA,#EEF0F3);background-size:200% 100%;animation:sh 1.4s linear infinite}.sk i:first-child{width:30%}@keyframes sh{to{background-position:-200% 0}}
+.ey li{padding:10px 0}#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);opacity:0;background:var(--ink);color:#fff;padding:12px 22px;border-radius:999px;font-size:14.5px;transition:opacity .4s ease,transform .4s ease;pointer-events:none;z-index:50}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1100px){.c7,.c5,.c6{grid-column:span 12}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.left{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:560px){.left,.res{padding:28px 16px}.st{grid-template-columns:1fr}.ct{grid-template-columns:1fr}.ct a.n,.ct .n{grid-row:auto}.warn{text-align:left}}
+@media print{header,#dr,#sc,.left,.warn,.btn,.no-print,#toast{display:none!important}.app{display:block}.res{padding:0}.c{break-inside:avoid;border-radius:8px}.col{background:#fff}}
+</style></head><body><header><div class="hin"><a class="logo" href="/"><span class="mark"><svg width="18" height="18" viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2.4"><path d="M6 22c0-7 4-11 10-11s10 4 10 11M3 22h26"/></svg></span>LIFEBridge AI</a>
+<div class="right"><a class="btn" style="background:#fff;color:var(--red);border-color:var(--red)" href="tel:112">Emergency: 112</a><button id="mb" aria-label="Menu" aria-expanded="false" aria-controls="dr"><i></i><i></i></button></div></div></header>
+<div id="sc"></div>
+<aside id="dr" aria-hidden="true" aria-label="Site menu"><button class="x" aria-label="Close menu">&times;</button>
+<nav><a href="/">Home</a><a href="/#how">How it works</a><a href="/#capabilities">Capabilities</a><a href="/#impact">Impact</a><a href="/#about">About</a></nav>
+<a class="btn" href="#in" id="go">Report an emergency</a>
+<small>In immediate danger in India, call 112. LIFEBridge AI supports, and does not replace, emergency services.</small></aside>
+<main class="col"><div class="warn"><b>In immediate danger, call 112 first.</b> This tool supports emergency services and does not replace them.</div><div class="app"><div class="left" id="in"><h1>Report an emergency.</h1>
+<p>Write or speak in Hindi or English and add photos or screenshots. You get a triaged report, safe next steps and a message to forward to responders.</p>
+<div class="cat" id="cat" role="group" aria-label="Type of emergency, optional"></div>
+<div class="panel"><label class="l" for="tx">What is happening?</label><div class="dz" id="dz"><textarea id="tx" placeholder="Describe the situation, place and people involved. You can also drop or paste photos here. / स्थिति, जगह और प्रभावित लोगों के बारे में लिखें।"></textarea></div>
+<div class="row"><button class="btn o s" id="sp" type="button" hidden>Speak</button><label class="btn o s" for="ph" style="margin:0">Add photos</label><button class="btn o s" id="lc" type="button">Add my location</button><input id="ph" type="file" accept="image/*" multiple hidden></div>
+<div class="th" id="th"></div><p class="hint">Up to 4 photos. Location is added to your message only if you tap the button.</p>
+<label class="l" for="lg">Reply language</label><select id="lg"><option value="auto">Same as input</option><option value="English">English</option><option value="Hindi">हिन्दी</option></select>
+<button class="btn" id="an" type="button" style="width:100%;height:52px">Analyse report</button><div class="err" id="er" role="alert" hidden></div></div>
+<div class="ex">Try an example:<br><button type="button" data-ex="en">Flooded school</button><button type="button" data-ex="hi">हाईवे दुर्घटना</button></div></div>
+<div class="res"><div id="out" aria-live="polite"><div class="bt"><section class="c c12"><span class="pt">Your report</span><h2>Your report will appear here.</h2><ul class="li ey"><li>Urgency from critical to low, with a reason</li><li>Safe next steps you can tick off</li><li>Contacts from a fixed directory</li><li>A message ready to forward, copy or print</li></ul></section></div></div></div></div></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const dr=document.getElementById('dr'),mb=document.getElementById('mb');
+function tog(o){document.body.classList.toggle('open',o);document.body.classList.toggle('lock',o);mb.setAttribute('aria-expanded',o);dr.setAttribute('aria-hidden',!o);setTimeout(()=>(o?dr.querySelector('.x'):mb).focus(),o?50:0)}
+mb.onclick=()=>tog(!document.body.classList.contains('open'));dr.querySelector('.x').onclick=()=>tog(false);document.getElementById('sc').onclick=()=>tog(false);
+dr.querySelectorAll('a').forEach(a=>a.onclick=()=>tog(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('open'))tog(false)});
+const $=id=>document.getElementById(id);let tt;function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2400)}
+const EX={en:'Children are stuck near the school, roads are blocked and water levels are rising. About 40 children and two teachers are on the first floor of the school behind the main market, sector 4.',hi:'हाईवे पर एक ट्रक और बाइक की टक्कर हो गई है। दो लोग सड़क पर पड़े हैं, एक बेहोश है और उसके सिर से खून बह रहा है।'};
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{$('tx').value=EX[b.dataset.ex]});if(location.hash==='#example')$('tx').value=EX.en;
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cat='';['Flood','Road accident','Medical','Missing person','Fire','Food shortage','Public safety'].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=()=>{cat=cat===n?'':n;document.querySelectorAll('#cat button').forEach(x=>x.setAttribute('aria-pressed',x.textContent===cat))};$('cat').appendChild(b)});
+let imgs=[];function drawTh(){$('th').innerHTML=imgs.map((m,i)=>`<div><img src="data:${m.mime};base64,${m.data}" alt="Attached photo ${i+1}"><button type="button" data-i="${i}" aria-label="Remove photo ${i+1}">&times;</button></div>`).join('');$('th').querySelectorAll('button').forEach(b=>b.onclick=()=>{imgs.splice(+b.dataset.i,1);drawTh()})}
+function shrink(f){return new Promise((ok,no)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{const k=Math.min(1,1280/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok({mime:'image/jpeg',data:c.toDataURL('image/jpeg',.82).split(',')[1]})};im.onerror=()=>no();im.src=u})}
+async function addFiles(fs){for(const f of fs){if(!/^image\//.test(f.type))continue;if(imgs.length>=4){toast('Maximum 4 photos');break}try{imgs.push(await shrink(f))}catch(_){}}drawTh()}
+$('ph').onchange=async e=>{await addFiles(e.target.files);e.target.value=''};
+const dz=$('dz');['dragover','dragenter'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove('on')));dz.addEventListener('drop',e=>{e.preventDefault();addFiles(e.dataTransfer.files)});$('tx').addEventListener('paste',e=>{const f=[...(e.clipboardData.files||[])];if(f.length){e.preventDefault();addFiles(f)}});
+$('lc').onclick=()=>{if(!navigator.geolocation){toast('Location is not available here');return}$('lc').textContent='Locating…';navigator.geolocation.getCurrentPosition(p=>{const a=p.coords.latitude.toFixed(5),o=p.coords.longitude.toFixed(5);$('tx').value=($('tx').value+`\nMy location: ${a}, ${o} (https://maps.google.com/?q=${a},${o})`).trim();$('lc').textContent='Add my location';toast('Location added to your message')},()=>{$('lc').textContent='Add my location';toast('Could not get your location')},{timeout:10000})};
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+if(SR){$('sp').hidden=false;$('sp').onclick=()=>{if(rec){rec.stop();return}rec=new SR();rec.continuous=true;rec.interimResults=false;rec.lang=$('lg').value==='English'?'en-IN':'hi-IN';
+rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++)t+=e.results[i][0].transcript;$('tx').value=($('tx').value+' '+t).trim()};
+rec.onend=()=>{rec=null;$('sp').textContent='Speak';$('sp').classList.remove('rec')};rec.onerror=()=>{};rec.start();$('sp').textContent='Stop recording';$('sp').classList.add('rec')}}
+const UC={critical:'#E45B50',high:'#C9772B',medium:'#8A7410',low:'#3C7A55'},LV=['low','medium','high','critical'];
+const L=(a,c)=>(a&&a.length?`<ul class="li ${c||''}">`+a.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="sm">Nothing listed.</p>');
+function render(r){const u=UC[r.urgency]?r.urgency:'medium',n=LV.indexOf(u)+1,acts=r.actions||[];
+const meter=LV.map((l,i)=>`<i style="${i<n?'background:'+UC[u]:''}"></i>`).join('');
+const cts=(r.contacts||[]).map(c=>`<div class="ct">${c.number?`<a class="n ${c.id==='erss'?'rd':''}" href="tel:${esc(c.number)}">${esc(c.number)}</a>`:'<span class="n">Local</span>'}<b>${esc(c.name)}</b><span>${esc(c.reason)}</span><span class="sm">${esc(c.scope)}${c.number?'':'. Find the official number for your district before calling.'}</span></div>`).join('')||'<p>No matching service in the directory. Call 112.</p>';
+window._r=r;
+$('out').innerHTML=`<div class="bt">
+<section class="c c12"><div class="top"><span class="pt" style="background:${UC[u]}1A;color:${UC[u]}">${esc(u)} urgency</span>${n>=3?'<a class="btn" style="background:var(--red);border-color:var(--red)" href="tel:112">Call 112</a>':''}</div><h2>${esc(r.title)}</h2><p>${esc(r.summary)}</p><div class="mt"><span class="mi">${meter}</span><span>${esc(r.urgency_reason)}</span></div>
+<dl class="st"><div><dt>Category</dt><dd>${esc((r.category||'other').replace(/_/g,' '))}</dd></div><div><dt>Location</dt><dd style="text-transform:none">${esc(r.location||'Not stated')}</dd></div><div><dt>People affected</dt><dd style="text-transform:none">${esc(r.people_affected||'Not stated')}</dd></div></dl></section>
+<section class="c c7"><h3>What to do now</h3><div class="bar"><i id="pb"></i></div><p class="sm" id="pg">0 of ${acts.length} done</p><ul class="stp">${acts.map(a=>`<li><label><input type="checkbox"><span class="bx"></span><span>${esc(a.step)}<em>${esc(a.why)}</em></span></label></li>`).join('')}</ul></section>
+<section class="c c5"><h3>Who to contact</h3><div style="margin-top:10px">${cts}</div><p class="sm">Numbers come from a fixed directory, not from the AI. Confirm local numbers on official government sites.</p></section>
+<section class="c c6"><h3>Risks identified</h3>${L(r.hazards,'x')}</section><section class="c c6"><h3>Avoid</h3>${L(r.avoid,'x')}</section>
+<section class="c c6"><h3>Facts from your report</h3>${L(r.key_facts)}</section><section class="c c6"><h3>Information responders will ask for</h3>${L(r.missing_info)}</section>
+<section class="c c12"><h3>Shareable report</h3><pre>${esc(r.shareable_report)}</pre><div class="row no-print"><button class="btn o s" id="cp" type="button">Copy</button><a class="btn o s" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(r.shareable_report||'')}">Share on WhatsApp</a><button class="btn o s" id="dl" type="button">Download .txt</button><button class="btn o s" type="button" onclick="window.print()">Print or save PDF</button></div>
+${(r.assumptions||[]).length?`<p class="sm" style="margin-top:14px">Assumptions made: ${esc(r.assumptions.join('; '))}</p>`:''}<p class="sm" style="margin-top:10px">This is an AI-generated assessment from unverified information. It does not replace emergency services.</p></section></div>`;
+const bx=[...$('out').querySelectorAll('.stp input')];bx.forEach(c=>c.onchange=()=>{const d=bx.filter(x=>x.checked).length;$('pg').textContent=`${d} of ${bx.length} done`;$('pb').style.width=(bx.length?d/bx.length*100:0)+'%'});
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(r.shareable_report||'');toast('Report copied to clipboard')}catch(_){}};
+$('dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([(r.title||'Report')+'\n\n'+(r.shareable_report||'')],{type:'text/plain'}));a.download='lifebridge-report.txt';a.click();URL.revokeObjectURL(a.href)};
+$('out').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+async function go(){const er=$('er');er.hidden=true;let t=$('tx').value.trim();if(!t&&!imgs.length){er.textContent='Describe the situation or add a photo first.';er.hidden=false;return}
+if(cat)t='Type of emergency (chosen by the user): '+cat+'.\n'+t;
+$('an').disabled=true;$('an').textContent='Analysing…';$('out').innerHTML='<div class="bt"><section class="c c12 sk"><i></i><i style="width:70%;height:34px"></i><i></i><i style="width:85%"></i></section><section class="c c7 sk"><i></i><i></i><i></i></section><section class="c c5 sk"><i></i><i></i><i></i></section></div>';
+try{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t,images:imgs,language:$('lg').value})});const raw=await r.text();let j={};try{j=raw?JSON.parse(raw):{}}catch(_){}if(!r.ok)throw new Error(j.error||'Server returned '+r.status+' with an invalid/empty response. Make sure the backend server (npm start) is running.');if(!raw)throw new Error('Server returned an empty response.');render(j);toast('Report ready')}
+catch(e){er.textContent=e.message;er.hidden=false;$('out').innerHTML='<div class="bt"><section class="c c12"><h2>No report yet.</h2><p>Fix the issue shown on the left and try again.</p></section></div>'}finally{$('an').disabled=false;$('an').textContent='Analyse report'}}
+$('an').onclick=go;$('tx').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();go()}});
+</script></body></html>

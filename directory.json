@@ -1,0 +1,14 @@
+[
+{"id":"erss","name":"Emergency Response Support System (ERSS)","number":"112","scope":"India-wide","covers":"any life-threatening emergency, police, fire, ambulance; first call when unsure"},
+{"id":"police","name":"Police","number":"100","scope":"India-wide","covers":"crime, missing persons, public safety threats, violence, traffic accidents"},
+{"id":"fire","name":"Fire Service","number":"101","scope":"India-wide","covers":"fire, building collapse, people trapped, water rescue support"},
+{"id":"ambulance","name":"Ambulance","number":"108","scope":"Most states (some use 102)","covers":"medical emergencies, accident injuries, patient transport"},
+{"id":"childline","name":"CHILDLINE","number":"1098","scope":"India-wide","covers":"children in distress, missing or stranded children, child abuse"},
+{"id":"women","name":"Women Helpline","number":"181","scope":"India-wide","covers":"women facing violence, harassment or danger"},
+{"id":"highway","name":"National Highways Emergency Helpline","number":"1033","scope":"National highways","covers":"accidents or breakdowns on national highways"},
+{"id":"ndma","name":"NDMA Disaster Helpline","number":"1078","scope":"India-wide","covers":"floods, earthquakes, cyclones, landslides and other disasters"},
+{"id":"cyber","name":"National Cyber Crime Helpline","number":"1930","scope":"India-wide","covers":"online fraud, cyber threats"},
+{"id":"elder","name":"Elder Line","number":"14567","scope":"India-wide","covers":"senior citizens in distress or missing"},
+{"id":"ddma","name":"District Disaster Management Authority (DDMA)","number":null,"scope":"Per district","covers":"floods, relief camps, evacuation, food and water relief. Number differs by district: find it on the state disaster authority website or at the District Collector's office"},
+{"id":"collector","name":"District Magistrate / Collector office","number":null,"scope":"Per district","covers":"relief supplies, shelters, food shortages, coordination of local administration. Find the control room number on the district website"}
+]
