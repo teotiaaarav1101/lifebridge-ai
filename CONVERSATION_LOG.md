@@ -48,3 +48,11 @@ Ensure the project ready for GitHub deployment is under 10 MB.
 - Verified file sizes: `node_modules` is ~41.6 MB (already in `.gitignore`), `.env` is ~0.28 KB (already in `.gitignore`), and all source/config files combined are ~118 KB (~0.12 MB).
 - Added `dist` to `.gitignore` so build artifacts are not committed.
 - Provided exact Git commands to initialize and push the repository without `node_modules` or `.env`.
+
+## 2026-12-13 — Push repository to GitHub
+
+### Problem
+Push the local `main` branch (< 10 MB, excluding `node_modules`, `.env`, and `dist`) to `https://github.com/teotiaaarav1101/lifebridge-ai.git`.
+
+### Solution
+Added the `origin` remote (`https://github.com/teotiaaarav1101/lifebridge-ai.git`) and pushed the `main` branch with `git push -u origin main`.
